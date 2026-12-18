@@ -151,35 +151,44 @@ export function Testimonials() {
         "Real words from the people behind the products.";
 
   return (
-    <section className="py-24 bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-slate-100 relative overflow-hidden transition-colors duration-300">
+    <section className="py-24 bg-[#faf8f6] dark:bg-[#07060a] text-slate-900 dark:text-[#f7efe9] relative overflow-hidden transition-colors duration-300 border-b border-slate-200/80 dark:border-white/10">
       {/* Ambient background glows */}
-      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary-600/10 dark:bg-primary-500/10 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-secondary-600/10 dark:bg-secondary-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-20 -left-20 w-96 h-96 rounded-full bg-primary-600/10 blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
+        {/* Aurem-style Section Index Bar */}
+        <div className="flex items-center gap-4 mb-10">
+          <span className="section-index text-primary-500 shrink-0">(05)</span>
+          <span className="section-index text-slate-500 dark:text-[#f7efe9]/64 shrink-0">
+            {badgeText}
+          </span>
+          <span className="h-[1px] flex-1 bg-slate-200 dark:bg-white/12" />
+          <span className="section-index text-slate-400 dark:text-[#f7efe9]/45 hidden sm:inline shrink-0">
+            5.0 / 5 RATING
+          </span>
+        </div>
+
         {/* Header */}
         <div
-          className={`flex flex-col items-center text-center mb-14 transition-all duration-1000 ${
+          className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 transition-all duration-1000 ${
             visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <div className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[3.5px] uppercase text-primary-600 dark:text-primary-400 mb-5 px-4.5 py-1.5 rounded-[6px] bg-primary-50 dark:bg-slate-900 border border-primary-100 dark:border-slate-800">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary-600 dark:bg-primary-400 inline-block" />
-            {badgeText}
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] text-slate-900 dark:text-slate-100 leading-[1.12] mb-4">
+          <h2 className="section-heading text-slate-900 dark:text-[#f7efe9]">
             {language !== "en" ? (
               t("testimonialsSection.title")
             ) : (
               <>
-                Trusted by{" "}
-                <span className="text-primary-600">Teams that Ship</span>
+                Trusted by Teams{" "}
+                <span className="font-editorial text-primary-500 dark:text-[#f4a28c]">
+                  that Ship.
+                </span>
               </>
             )}
           </h2>
 
-          <p className="text-lg sm:text-[19px] text-slate-600 dark:text-slate-400 max-w-md leading-[1.42] tracking-[-0.016em] font-normal">
+          <p className="text-base sm:text-lg text-slate-600 dark:text-[#f7efe9]/64 max-w-md leading-[1.65]">
             {subtitleText}
           </p>
         </div>
@@ -198,15 +207,15 @@ export function Testimonials() {
                   className="flex-[0_0_88%] md:flex-[0_0_660px] min-w-0 pl-5"
                 >
                   <div
-                    className={`relative rounded-[6px] p-8 md:p-11 transition-all duration-500 backdrop-blur-xl border ${
+                    className={`relative rounded-[14px] p-8 md:p-11 transition-all duration-500 backdrop-blur-xl border ${
                       isActive
-                        ? "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-800 shadow-2xl scale-100 opacity-100"
-                        : "bg-white/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800/60 shadow-sm scale-95 opacity-50"
+                        ? "bg-white dark:bg-[#110d12] border-slate-300 dark:border-white/15 shadow-2xl scale-100 opacity-100"
+                        : "bg-white/60 dark:bg-[#110d12]/50 border-slate-200 dark:border-white/8 shadow-sm scale-95 opacity-50"
                     }`}
                   >
                     {/* Top indicator bar */}
                     <div
-                      className={`absolute top-0 left-11 right-11 h-1 rounded-b bg-gradient-to-r from-transparent via-primary-600 to-transparent transition-opacity duration-300 ${
+                      className={`absolute top-0 left-11 right-11 h-[2px] rounded-b bg-gradient-to-r from-transparent via-primary-500 to-transparent transition-opacity duration-300 ${
                         isActive ? "opacity-100" : "opacity-0"
                       }`}
                     />
@@ -217,31 +226,31 @@ export function Testimonials() {
 
                       {/* Quote mark icon */}
                       <div className="mb-4">
-                        <QuoteIcon color={tItem.color || "#174d4d"} />
+                        <QuoteIcon color={tItem.color || "#ff5a2a"} />
                       </div>
 
                       {/* Quote text */}
-                      <p className="text-base md:text-xl font-normal text-slate-800 dark:text-slate-200 leading-relaxed mb-8 tracking-tight">
-                        "{tItem.quote}"
+                      <p className="text-base md:text-xl font-normal text-slate-800 dark:text-[#f7efe9]/90 leading-[1.65] mb-8">
+                        &ldquo;{tItem.quote}&rdquo;
                       </p>
 
                       {/* Divider line */}
                       <div
-                        className={`h-px bg-gradient-to-r from-primary-600/30 to-transparent mb-6 transition-all duration-700 ${
+                        className={`h-px bg-gradient-to-r from-primary-500/35 to-transparent mb-6 transition-all duration-700 ${
                           isActive ? "w-full" : "w-2/5"
                         }`}
                       />
 
                       {/* Author credentials */}
                       <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-[6px] flex items-center justify-center font-extrabold text-sm text-white shadow-md shrink-0 bg-primary-600">
+                        <div className="w-12 h-12 rounded-[6px] flex items-center justify-center font-display font-bold text-sm text-white shadow-md shrink-0 ember-gradient-bg">
                           {tItem.initials || "CT"}
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-0.5">
+                          <p className="text-sm font-semibold text-slate-900 dark:text-[#f7efe9] mb-0.5">
                             {tItem.name}
                           </p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                          <p className="text-xs text-slate-500 dark:text-[#f7efe9]/55 font-medium">
                             {tItem.role}
                           </p>
                         </div>
@@ -260,10 +269,10 @@ export function Testimonials() {
             <button
               key={i}
               onClick={() => scrollTo(i)}
-              className={`h-2 rounded-[6px] transition-all duration-300 ${
+              className={`h-2 rounded-full transition-all duration-300 ${
                 i === selectedIndex
-                  ? "w-7 bg-primary-600 shadow"
-                  : "w-2 bg-slate-300 dark:bg-slate-700"
+                  ? "w-7 ember-gradient-bg shadow"
+                  : "w-2 bg-slate-300 dark:bg-white/15"
               }`}
             />
           ))}

@@ -109,8 +109,8 @@ export default function Communication() {
           }`}
         >
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[3.5px] uppercase text-primary-600 mb-4 px-4 py-1.5 rounded-[6px] bg-primary-50 dark:bg-slate-900 border border-primary-100 dark:border-slate-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary-600 inline-block" />
+            <div className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[3.5px] uppercase text-primary-600 dark:text-primary-400 mb-4 px-4 py-1.5 rounded-[6px] bg-primary-50 dark:bg-slate-900 border border-primary-100 dark:border-slate-800">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary-600 dark:bg-primary-400 inline-block" />
               {language !== "en"
                 ? t("blogsSection.badge")
                 : headerInfo.badge || "Writing & Insights"}
@@ -122,7 +122,7 @@ export default function Communication() {
               ) : (
                 <>
                   Technical{" "}
-                  <span className="text-primary-600">
+                  <span className="text-primary-600 dark:text-primary-400">
                     Communication & Insights
                   </span>
                 </>
@@ -164,7 +164,7 @@ export default function Communication() {
                   </span>
                 </div>
 
-                <h3 className="text-[21px] font-semibold text-slate-900 dark:text-slate-100 mb-3 group-hover:text-primary-600 transition-colors leading-[1.2] tracking-[-0.015em]">
+                <h3 className="text-[21px] font-semibold text-slate-900 dark:text-slate-100 mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-[1.2] tracking-[-0.015em]">
                   {post.title}
                 </h3>
 

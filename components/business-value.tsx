@@ -99,7 +99,7 @@ function MetricCard({
       onMouseLeave={() => setHovered(false)}
       className={`relative rounded-[6px] px-7 py-8 text-center cursor-default overflow-hidden transition-all duration-500 backdrop-blur-md border ${
         hovered
-          ? "bg-white dark:bg-slate-900 -translate-y-2 scale-[1.02] shadow-2xl border-primary-600"
+          ? "bg-white dark:bg-slate-900 -translate-y-2 scale-[1.02] shadow-2xl border-primary-600 dark:border-primary-400"
           : "bg-white/80 dark:bg-slate-900/80 translate-y-0 scale-100 shadow-sm border-slate-200 dark:border-slate-800"
       } ${visible ? "opacity-100" : "opacity-0"}`}
     >
@@ -176,8 +176,8 @@ export function BusinessValue() {
             visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <div className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[3.5px] uppercase text-primary-600 mb-5 px-4.5 py-1.5 rounded-[6px] bg-primary-50 dark:bg-slate-900 border border-primary-100 dark:border-slate-800">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary-600 inline-block" />
+          <div className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[3.5px] uppercase text-primary-600 dark:text-primary-400 mb-5 px-4.5 py-1.5 rounded-[6px] bg-primary-50 dark:bg-slate-900 border border-primary-100 dark:border-slate-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-600 dark:bg-primary-400 inline-block" />
             {badgeText}
           </div>
 
@@ -187,7 +187,7 @@ export function BusinessValue() {
             ) : (
               <>
                 Delivering{" "}
-                <span className="text-primary-600">
+                <span className="text-primary-600 dark:text-primary-400">
                   Measurable Business Value
                 </span>
               </>

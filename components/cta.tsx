@@ -140,36 +140,45 @@ export function CTA() {
   return (
     <section
       id="contact"
-      className="relative py-24 md:py-28 bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300"
+      className="relative py-24 md:py-28 bg-[#faf8f6] dark:bg-[#07060a] text-slate-900 dark:text-[#f7efe9] transition-colors duration-300"
     >
       <div className="container mx-auto px-6">
+        {/* Aurem-style Section Index Bar */}
+        <div className="flex items-center gap-4 mb-10">
+          <span className="section-index text-primary-500 shrink-0">(06)</span>
+          <span className="section-index text-slate-500 dark:text-[#f7efe9]/64 shrink-0">
+            {t("cta.badge")}
+          </span>
+          <span className="h-[1px] flex-1 bg-slate-200 dark:bg-white/12" />
+          <span className="section-index text-slate-400 dark:text-[#f7efe9]/45 hidden sm:inline shrink-0">
+            OPEN FOR ROLES
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left Column */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-primary-50 dark:bg-slate-900 border border-primary-100 dark:border-slate-800 text-primary-600 text-[12px] font-semibold tracking-[0.04em] uppercase">
-                <Mail className="w-3.5 h-3.5" /> {t("cta.badge")}
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] text-slate-900 dark:text-slate-100 leading-[1.12]">
+              <h2 className="section-heading text-slate-900 dark:text-[#f7efe9]">
                 {language !== "en" ? (
                   t("cta.title")
                 ) : (
                   <>
-                    Let&rsquo;s scale your
-                    <br />
-                    brand<span className="text-primary-600">, together.</span>
+                    Let&rsquo;s build something{" "}
+                    <span className="font-editorial text-primary-500 dark:text-[#f4a28c]">
+                      great, together.
+                    </span>
                   </>
                 )}
               </h2>
 
-              <p className="text-lg sm:text-[19px] text-slate-600 dark:text-slate-400 leading-[1.42] tracking-[-0.016em]">
+              <p className="text-base sm:text-lg text-slate-600 dark:text-[#f7efe9]/64 leading-[1.65]">
                 Get in touch directly at{" "}
                 <a
-                  href="mailto:naim.dev.tech@gmail.com"
-                  className="text-primary-600 dark:text-primary-400 font-semibold underline decoration-primary-300 underline-offset-4 hover:text-primary-800 transition-colors"
+                  href="mailto:naimekattor@gmail.com"
+                  className="text-primary-600 dark:text-primary-400 font-semibold underline decoration-primary-300 underline-offset-4 hover:text-primary-800 dark:hover:text-primary-300 transition-colors"
                 >
-                  naim.dev.tech@gmail.com
+                  naimekattor@gmail.com
                 </a>
               </p>
 
@@ -179,7 +188,7 @@ export function CTA() {
                   onClick={() => setMode("email")}
                   className={`pb-1 border-b-2 transition-colors ${
                     mode === "email"
-                      ? "border-primary-600 text-primary-600"
+                      ? "border-primary-600 dark:border-primary-400 text-primary-600 dark:text-primary-400"
                       : "border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
                   }`}
                 >
@@ -191,7 +200,7 @@ export function CTA() {
                   onClick={() => setMode("call")}
                   className={`pb-1 border-b-2 transition-colors ${
                     mode === "call"
-                      ? "border-primary-600 text-primary-600"
+                      ? "border-primary-600 dark:border-primary-400 text-primary-600 dark:text-primary-400"
                       : "border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
                   }`}
                 >
@@ -202,10 +211,10 @@ export function CTA() {
           </div>
 
           {/* Right Column Form */}
-          <div className="lg:col-span-7 bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-[6px] border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div className="lg:col-span-7 bg-white dark:bg-[#110d12] p-8 sm:p-10 rounded-[14px] border border-slate-200 dark:border-white/12 shadow-2xl">
             {submitted ? (
               <div className="py-12 space-y-6 text-center">
-                <CheckCircle2 className="w-12 h-12 text-primary-600 mx-auto" />
+                <CheckCircle2 className="w-12 h-12 text-primary-600 dark:text-primary-400 mx-auto" />
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
                   {mode === "call" ? "Call Scheduled!" : "Message Sent!"}
                 </h3>
@@ -216,7 +225,7 @@ export function CTA() {
                 </p>
                 <button
                   onClick={handleReset}
-                  className="h-[40px] px-6 bg-primary-600 hover:bg-primary-700 text-white font-semibold text-xs uppercase tracking-wider rounded-[6px] transition-all shadow-md inline-flex items-center justify-center"
+                  className="h-[42px] px-6 ember-gradient-bg text-white font-semibold text-xs uppercase tracking-wider rounded-full transition-all shadow-lg shadow-primary-500/25 inline-flex items-center justify-center"
                 >
                   Send another message
                 </button>
@@ -232,8 +241,8 @@ export function CTA() {
                 {/* Form Fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-                      Your Name <span className="text-primary-600">*</span>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#f7efe9]/65 mb-1.5">
+                      Your Name <span className="text-primary-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -243,13 +252,13 @@ export function CTA() {
                       placeholder="Jane Doe"
                       value={form.name}
                       onChange={handleChange}
-                      className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary-600"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/12 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-[#f7efe9] placeholder:text-slate-400 dark:placeholder:text-[#f7efe9]/35 focus:outline-none focus:border-primary-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-                      Email Address <span className="text-primary-600">*</span>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#f7efe9]/65 mb-1.5">
+                      Email Address <span className="text-primary-500">*</span>
                     </label>
                     <input
                       type="email"
@@ -259,14 +268,14 @@ export function CTA() {
                       placeholder="jane@company.com"
                       value={form.email}
                       onChange={handleChange}
-                      className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary-600"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/12 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-[#f7efe9] placeholder:text-slate-400 dark:placeholder:text-[#f7efe9]/35 focus:outline-none focus:border-primary-500"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#f7efe9]/65 mb-1.5">
                       Company / Organization
                     </label>
                     <input
@@ -276,12 +285,12 @@ export function CTA() {
                       placeholder="Acme Corp"
                       value={form.company}
                       onChange={handleChange}
-                      className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary-600"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/12 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-[#f7efe9] placeholder:text-slate-400 dark:placeholder:text-[#f7efe9]/35 focus:outline-none focus:border-primary-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#f7efe9]/65 mb-1.5">
                       Phone / WhatsApp
                     </label>
                     <input
@@ -291,7 +300,7 @@ export function CTA() {
                       placeholder="+1 (555) 000-0000"
                       value={form.phone}
                       onChange={handleChange}
-                      className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary-600"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/12 rounded-[6px] px-4 py-2.5 text-xs text-slate-900 dark:text-[#f7efe9] placeholder:text-slate-400 dark:placeholder:text-[#f7efe9]/35 focus:outline-none focus:border-primary-500"
                     />
                   </div>
                 </div>
@@ -324,9 +333,9 @@ export function CTA() {
 
                 {/* Call schedule extra inputs if mode is call */}
                 {mode === "call" && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[6px] bg-primary-50/50 dark:bg-slate-800/50 border border-primary-100 dark:border-slate-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[6px] bg-primary-50/50 dark:bg-white/[0.03] border border-primary-100 dark:border-white/10">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#f7efe9]/65 mb-1.5">
                         Preferred Date
                       </label>
                       <input
@@ -334,18 +343,18 @@ export function CTA() {
                         name="callDate"
                         value={form.callDate}
                         onChange={handleChange}
-                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[6px] px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
+                        className="w-full bg-white dark:bg-[#07060a] border border-slate-200 dark:border-white/12 rounded-[6px] px-3 py-2 text-xs text-slate-900 dark:text-[#f7efe9]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#f7efe9]/65 mb-1.5">
                         Time Slot
                       </label>
                       <select
                         name="timeSlot"
                         value={form.timeSlot}
                         onChange={handleChange}
-                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[6px] px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
+                        className="w-full bg-white dark:bg-[#07060a] border border-slate-200 dark:border-white/12 rounded-[6px] px-3 py-2 text-xs text-slate-900 dark:text-[#f7efe9]"
                       >
                         {timeSlots.map((slot) => (
                           <option key={slot} value={slot}>
@@ -359,9 +368,9 @@ export function CTA() {
 
                 {/* Message Box */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-                    Project Details & Goals{" "}
-                    <span className="text-primary-600">*</span>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#f7efe9]/65 mb-1.5">
+                    Project Details &amp; Goals{" "}
+                    <span className="text-primary-500">*</span>
                   </label>
                   <textarea
                     name="message"
@@ -371,7 +380,7 @@ export function CTA() {
                     placeholder="Tell me about your project goals, scope, timeline, or requirements..."
                     value={form.message}
                     onChange={handleChange}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[6px] p-4 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary-600"
+                    className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/12 rounded-[6px] p-4 text-xs text-slate-900 dark:text-[#f7efe9] placeholder:text-slate-400 dark:placeholder:text-[#f7efe9]/35 focus:outline-none focus:border-primary-500"
                   />
                 </div>
 
@@ -379,7 +388,7 @@ export function CTA() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-[40px] bg-primary-600 hover:bg-primary-700 text-white font-medium text-[15px] rounded-[6px] transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full h-[44px] ember-gradient-bg hover:opacity-95 text-white font-semibold text-sm rounded-full transition-all shadow-lg shadow-primary-500/25 flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {loading ? (
                     "Processing..."

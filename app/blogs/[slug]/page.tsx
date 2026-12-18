@@ -60,8 +60,8 @@ By prioritizing scalable foundational architecture early, systems maintain extre
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
-        <div className="text-slate-500 text-sm font-medium animate-pulse">Loading article...</div>
+      <main className="min-h-screen bg-[#faf8f6] dark:bg-[#07060a] flex items-center justify-center">
+        <div className="text-slate-500 dark:text-[#f7efe9]/64 text-sm font-medium animate-pulse">Loading article...</div>
       </main>
     );
   }
@@ -75,45 +75,45 @@ By prioritizing scalable foundational architecture early, systems maintain extre
     : 'Recent';
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-300">
+    <main className="min-h-screen bg-[#faf8f6] dark:bg-[#07060a] text-slate-900 dark:text-[#f7efe9] flex flex-col transition-colors duration-300">
       <Navbar />
 
       <article className="pt-36 pb-20 flex-1">
         <div className="max-w-4xl mx-auto px-6">
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#f7efe9]/64 hover:text-primary-500 dark:hover:text-primary-400 transition-colors mb-8"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Writing & Insights
+            <ArrowLeft className="w-4 h-4" /> Back to Writing &amp; Insights
           </Link>
 
           {/* Article Header */}
-          <div className="bg-white dark:bg-slate-900 rounded-[6px] p-8 md:p-12 border border-slate-200 dark:border-slate-800 shadow-sm mb-10">
+          <div className="bg-white dark:bg-[#110d12] rounded-[6px] p-8 md:p-12 border border-slate-200 dark:border-white/12 shadow-sm mb-10">
             <div className="flex items-center gap-3 mb-6">
-              <span className="px-3.5 py-1 bg-secondary-50 dark:bg-slate-800 text-secondary-600 dark:text-secondary-400 border border-secondary-100 dark:border-slate-700 text-xs font-semibold uppercase tracking-wider rounded-[6px]">
+              <span className="px-3.5 py-1 bg-primary-50 dark:bg-white/[0.06] text-primary-600 dark:text-primary-400 border border-primary-100 dark:border-white/12 text-xs font-semibold uppercase tracking-wider rounded-[6px]">
                 {typeof blog?.category === 'object' ? blog?.category?.name : blog?.category || 'Engineering'}
               </span>
-              <span className="flex items-center gap-1 text-xs text-slate-400 font-medium">
+              <span className="flex items-center gap-1 text-xs text-slate-400 dark:text-[#f7efe9]/55 font-medium">
                 <Clock className="w-3.5 h-3.5" /> {blog?.readingTime || 5} min read
               </span>
-              <span className="flex items-center gap-1 text-xs text-slate-400 font-medium ml-auto">
+              <span className="flex items-center gap-1 text-xs text-slate-400 dark:text-[#f7efe9]/55 font-medium ml-auto">
                 <Calendar className="w-3.5 h-3.5" /> {formattedDate}
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] text-slate-900 dark:text-slate-100 leading-[1.08] mb-6">
+            <h1 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-[650] tracking-[-0.04em] text-slate-900 dark:text-[#f7efe9] leading-[0.98] mb-6">
               {blog?.title}
             </h1>
 
             {blog?.excerpt && (
-              <p className="text-lg font-normal text-slate-600 dark:text-slate-300 leading-[1.47] tracking-[-0.015em] border-l-4 border-secondary-500 pl-4 py-1">
+              <p className="text-lg font-normal text-slate-600 dark:text-[#f7efe9]/70 leading-[1.65] border-l-4 border-primary-500 pl-4 py-1">
                 {blog.excerpt}
               </p>
             )}
           </div>
 
           {/* Article Body */}
-          <div className="bg-white dark:bg-slate-900 rounded-[6px] p-8 md:p-12 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6 text-slate-800 dark:text-slate-200 leading-[1.47] text-base">
+          <div className="bg-white dark:bg-[#110d12] rounded-[6px] p-8 md:p-12 border border-slate-200 dark:border-white/12 shadow-sm space-y-6 text-slate-800 dark:text-[#f7efe9]/85 leading-[1.65] text-base">
             <div className="whitespace-pre-line">{blog?.content}</div>
           </div>
         </div>

@@ -48,7 +48,7 @@ const DEFAULT_BLOGS = [
 ];
 
 export default function BlogsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [blogs, setBlogs] = useState<any[]>(DEFAULT_BLOGS);
   const [selectedTag, setSelectedTag] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -90,20 +90,37 @@ export default function BlogsPage() {
   });
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <main className="min-h-screen bg-[#faf8f6] dark:bg-[#07060a] text-slate-900 dark:text-[#f7efe9] flex flex-col transition-colors duration-300">
       <Navbar />
 
       {/* Hero Header */}
-      <section className="pt-36 pb-16 bg-white border-b border-slate-200">
+      <section className="pt-36 pb-16 bg-[#faf8f6] dark:bg-[#07060a] border-b border-slate-200/80 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-secondary-50 border border-secondary-100 text-secondary-600 text-xs font-semibold uppercase tracking-wider mb-4">
-              <BookOpen className="w-3.5 h-3.5" /> {t('blogsPage.badge')}
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-slate-900 leading-[1.08] mb-4">
-              {t('blogsPage.title')}
+          <div className="flex items-center gap-4 mb-8">
+            <span className="section-index text-primary-500 shrink-0">(01)</span>
+            <span className="section-index text-slate-500 dark:text-[#f7efe9]/64 shrink-0">
+              {t('blogsPage.badge')}
+            </span>
+            <span className="h-[1px] flex-1 bg-slate-200 dark:bg-white/12" />
+            <span className="section-index text-slate-400 dark:text-[#f7efe9]/45 hidden sm:inline shrink-0">
+              NOTES &amp; ARCHITECTURE
+            </span>
+          </div>
+
+          <div className="max-w-4xl">
+            <h1 className="font-display text-[clamp(2.6rem,5.2vw,5rem)] font-[650] tracking-[-0.045em] text-slate-900 dark:text-[#f7efe9] leading-[0.95] mb-5">
+              {language !== 'en' ? (
+                t('blogsPage.title')
+              ) : (
+                <>
+                  Writings &amp;{' '}
+                  <span className="font-editorial text-primary-500 dark:text-[#f4a28c]">
+                    Insights.
+                  </span>
+                </>
+              )}
             </h1>
-            <p className="text-lg md:text-xl font-normal text-slate-600 leading-[1.47] tracking-[-0.015em]">
+            <p className="text-base sm:text-lg md:text-[19px] font-normal text-slate-600 dark:text-[#f7efe9]/64 leading-[1.65] max-w-2xl">
               {t('blogsPage.subheading')}
             </p>
           </div>
@@ -111,7 +128,7 @@ export default function BlogsPage() {
       </section>
 
       {/* Filter Bar */}
-      <section className="py-8 bg-slate-100/70 border-b border-slate-200 sticky top-[73px] z-30 backdrop-blur-md">
+      <section className="py-6 bg-[#faf8f6]/85 dark:bg-[#07060a]/85 border-b border-slate-200/80 dark:border-white/10 sticky top-[73px] z-30 backdrop-blur-xl">
         <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
             {categories.map((cat) => (
@@ -120,8 +137,8 @@ export default function BlogsPage() {
                 onClick={() => setSelectedTag(cat)}
                 className={`h-[40px] px-4 rounded-[6px] text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center justify-center ${
                   selectedTag === cat
-                    ? 'bg-secondary-600 text-white shadow-sm'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                    ? 'bg-primary-600 text-white shadow-sm'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
                 }`}
               >
                 {cat}
@@ -136,7 +153,7 @@ export default function BlogsPage() {
               placeholder={t('blogsPage.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-[40px] bg-white border border-slate-200 rounded-[6px] pl-10 pr-4 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-secondary-600 transition-colors shadow-2xs"
+              className="w-full h-[40px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[6px] pl-10 pr-4 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-primary-600 transition-colors shadow-2xs"
             />
           </div>
         </div>
@@ -164,11 +181,11 @@ export default function BlogsPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: idx * 0.08 }}
-                    className="bg-white rounded-[6px] border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 p-7 flex flex-col justify-between group"
+                    className="bg-white dark:bg-slate-900 rounded-[6px] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 p-7 flex flex-col justify-between group"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-4">
-                        <span className="px-3 py-1 bg-secondary-50 text-secondary-600 border border-secondary-100 text-[10px] font-semibold uppercase tracking-wider rounded-[6px]">
+                        <span className="px-3 py-1 bg-secondary-50 dark:bg-slate-800 text-secondary-600 dark:text-secondary-400 border border-secondary-100 dark:border-slate-700 text-[10px] font-semibold uppercase tracking-wider rounded-[6px]">
                           {categoryName}
                         </span>
                         <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium">
@@ -176,22 +193,22 @@ export default function BlogsPage() {
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-semibold tracking-[-0.015em] leading-[1.25] text-slate-900 mb-3 group-hover:text-secondary-600 transition-colors">
+                      <h3 className="font-display text-2xl font-[600] tracking-[-0.03em] leading-[1.12] text-slate-900 dark:text-[#f7efe9] mb-3 group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors">
                         {blog.title}
                       </h3>
 
-                      <p className="text-slate-600 text-xs leading-relaxed mb-6 line-clamp-3">
+                      <p className="text-slate-600 dark:text-[#f7efe9]/64 text-sm leading-[1.6] mb-6 line-clamp-3">
                         {blog.excerpt || blog.content}
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                         <Calendar className="w-3.5 h-3.5" /> {formattedDate}
                       </span>
                       <Link
                         href={`/blogs/${blog.slug || blog.id}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary-600 group-hover:translate-x-1 transition-all"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 group-hover:translate-x-1 transition-all"
                       >
                         {t('blogsPage.readArticle')} <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
@@ -201,10 +218,10 @@ export default function BlogsPage() {
               })}
             </div>
           ) : (
-            <div className="text-center py-20 bg-white rounded-[6px] border border-slate-200">
-              <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-lg font-semibold tracking-[-0.015em] text-slate-800 mb-1">{t('blogsPage.noArticlesTitle')}</h3>
-              <p className="text-xs text-slate-500">{t('blogsPage.noArticlesSub')}</p>
+            <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-[6px] border border-slate-200 dark:border-slate-800">
+              <FileText className="w-12 h-12 text-slate-300 dark:text-slate-700 mx-auto mb-3" />
+              <h3 className="text-lg font-semibold tracking-[-0.015em] text-slate-800 dark:text-slate-200 mb-1">{t('blogsPage.noArticlesTitle')}</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{t('blogsPage.noArticlesSub')}</p>
             </div>
           )}
         </div>

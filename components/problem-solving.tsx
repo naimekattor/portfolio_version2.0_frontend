@@ -101,7 +101,7 @@ export function ProblemSolving() {
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] text-slate-900 dark:text-slate-100 leading-[1.12] mb-4">
             {language !== 'en' ? t('problems.title') : (
               <>
-                Solving Real <span className="text-primary-600">Technical Challenges</span>
+                Solving Real <span className="text-primary-600 dark:text-primary-400">Technical Challenges</span>
               </>
             )}
           </h2>
@@ -131,7 +131,7 @@ export function ProblemSolving() {
                 className="bg-white dark:bg-slate-900 p-8 rounded-[6px] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="w-12 h-12 bg-primary-50 dark:bg-slate-800 rounded-[6px] flex items-center justify-center mb-6">
-                  <IconComponent className="w-6 h-6 text-primary-600" />
+                  <IconComponent className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h3 className="text-[21px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.2] tracking-[-0.015em] mb-4">{itemTitle}</h3>
                 <div className="space-y-4">

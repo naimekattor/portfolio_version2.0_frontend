@@ -1,325 +1,305 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import React, { useState } from 'react';
+import { Plus, Minus, ArrowRight, Download, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, Layers } from 'lucide-react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { useLanguage } from '../context/language-context';
 
-const DEFAULT_3D_ASSETS = [
-  { img: '/images/services/3d-chrome-cross.png', isLight: false },
-  { img: '/images/services/3d-glass-spiral.png', isLight: true },
-  { img: '/images/services/3d-chrome-cubes.png', isLight: false },
-  { img: '/images/services/3d-holographic-torus.png', isLight: true },
-  { img: '/images/services/3d-chrome-sphere.png', isLight: false },
-  { img: '/images/services/3d-chrome-cross.png', isLight: true },
-];
-
-const DEFAULT_SERVICES = {
-  sectionTitle: 'Services & Automated Solutions',
-  sectionSubtitle:
-    'Custom web platforms, intelligent AI agents, EdTech school systems, and end-to-end social media automation.',
-  items: [
-    {
-      id: '1',
-      title: 'E-commerce & SaaS Platforms',
-      description:
-        'Building scalable online stores, multi-vendor marketplaces, and full-featured SaaS web applications with Next.js, Stripe, and PostgreSQL.',
-      image3d: '/images/services/3d-chrome-cross.png',
-      isLight: false,
-      tags: ['E-commerce', 'SaaS', 'Next.js', 'Stripe'],
-    },
-    {
-      id: '2',
-      title: 'AI Agent Building & Chatbots',
-      description:
-        'Building specialized autonomous AI agents: HR Agents, AI Receptionists, 24/7 message handling, and Support RAG Assistants.',
-      image3d: '/images/services/3d-glass-spiral.png',
-      isLight: true,
-      tags: ['HR Agent', 'AI Receptionist', 'Sales Agent', 'RAG'],
-    },
-    {
-      id: '3',
-      title: 'n8n & Social Media Automation',
-      description:
-        'Automating user engagement and lead generation across WhatsApp, Messenger, and Instagram alongside complex n8n backend workflows.',
-      image3d: '/images/services/3d-chrome-cubes.png',
-      isLight: false,
-      tags: ['n8n', 'WhatsApp API', 'Messenger', 'Instagram'],
-    },
-    {
-      id: '4',
-      title: 'AI Education & School Systems',
-      description:
-        'Developing modern learning management portals, student record systems, and AI-assisted grading tools for educational institutions.',
-      image3d: '/images/services/3d-holographic-torus.png',
-      isLight: true,
-      tags: ['School Systems', 'Education', 'LMS', 'AI Portal'],
-    },
-    {
-      id: '5',
-      title: 'AI-Powered Websites',
-      description:
-        'Transforming traditional marketing sites into intelligent, interactive web platforms with real-time AI personalization.',
-      image3d: '/images/services/3d-chrome-sphere.png',
-      isLight: false,
-      tags: ['AI-Powered', 'Personalization', 'React', 'TypeScript'],
-    },
-    {
-      id: '6',
-      title: 'System Architecture & Microservices',
-      description:
-        'High-throughput distributed systems, event-driven architectures, automated CI/CD pipelines, and bulletproof cloud infrastructure.',
-      image3d: '/images/services/3d-glass-spiral.png',
-      isLight: true,
-      tags: ['Microservices', 'Docker', 'PostgreSQL', 'Cloud'],
-    },
-  ],
-};
-
-function ServiceCard3D({
-  item,
-  index,
-  itemTitle,
-  itemDesc,
-  isLight,
-  image3d,
-}: {
-  item: any;
-  index: number;
-  itemTitle: string;
-  itemDesc: string;
-  isLight: boolean;
-  image3d: string;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const mouseXSpring = useSpring(x, { stiffness: 180, damping: 20 });
-  const mouseYSpring = useSpring(y, { stiffness: 180, damping: 20 });
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['7deg', '-7deg']);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-7deg', '7deg']);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    x.set(mouseX / width - 0.5);
-    y.set(mouseY / height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
-      }}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className={`group relative rounded-[6px] p-8 sm:p-9 min-h-[460px] sm:min-h-[490px] flex flex-col justify-between overflow-hidden cursor-pointer select-none transition-all duration-500 hover:scale-[1.015] hover:bg-[#a67a3b] dark:hover:bg-[#a67a3b] hover:border-[#a67a3b] hover:shadow-2xl hover:shadow-[#a67a3b]/30 ${
-        isLight
-          ? 'bg-white text-slate-950 border border-slate-200/80 shadow-xl'
-          : 'bg-[#121417] dark:bg-[#0f1115] text-white border border-white/10 shadow-2xl hover:shadow-black/60'
-      }`}
-    >
-      {/* Dynamic Hover Background Glow */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-br from-[#a67a3b]/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -top-16 -right-16 w-52 h-52 rounded-full bg-white/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-      />
-
-      {/* Top Header: Title & Description with 3D Depth */}
-      <div style={{ transform: 'translateZ(30px)' }} className="relative z-10">
-        <h3
-          className={`text-2xl sm:text-[27px] font-bold tracking-tight mb-4 leading-tight max-w-[270px] transition-colors duration-300 ${
-            isLight ? 'text-slate-950 group-hover:text-white' : 'text-white'
-          }`}
-        >
-          {itemTitle}
-        </h3>
-        <p
-          className={`text-sm sm:text-[14.5px] leading-relaxed max-w-[270px] transition-colors duration-300 ${
-            isLight
-              ? 'text-slate-600 group-hover:text-white/90'
-              : 'text-slate-400 group-hover:text-white/90'
-          }`}
-        >
-          {itemDesc}
-        </p>
-      </div>
-
-      {/* Floating 3D Object in Bottom-Right Corner */}
-      <motion.div
-        animate={{
-          y: [0, -8, 0],
-          rotate: [0, 2, 0],
-        }}
-        transition={{
-          duration: 4.8,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: index * 0.3,
-        }}
-        style={{ transform: 'translateZ(55px)' }}
-        className="absolute -bottom-6 -right-6 w-48 h-48 sm:w-56 sm:h-56 pointer-events-none select-none z-0"
-      >
-        <img
-          src={image3d.replace(/\.jpg$/, '.png')}
-          alt={itemTitle}
-          loading="lazy"
-          className="w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-110 drop-shadow-[0_16px_32px_rgba(0,0,0,0.25)] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)]"
-        />
-      </motion.div>
-
-      {/* Bottom Action: KNOW MORE with Circular Arrow Button */}
-      <div style={{ transform: 'translateZ(35px)' }} className="relative z-10 pt-8">
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-3.5 group/btn"
-        >
-          <span
-            className={`text-xs font-bold tracking-[0.14em] uppercase transition-colors duration-300 ${
-              isLight
-                ? 'text-slate-900 group-hover:text-white'
-                : 'text-white/90 group-hover:text-white'
-            }`}
-          >
-            KNOW MORE
-          </span>
-          <span
-            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 shadow-md group-hover:translate-x-1 ${
-              isLight
-                ? 'bg-slate-900 text-white group-hover:bg-white group-hover:text-[#a67a3b]'
-                : 'bg-white text-slate-950 group-hover:bg-white group-hover:text-[#a67a3b]'
-            }`}
-          >
-            <ArrowRight className="w-4 h-4 rtl-flip" />
-          </span>
-        </Link>
-      </div>
-    </motion.div>
-  );
+interface ServiceItem {
+  num: string;
+  title: string;
+  tags: string[];
+  description: string;
+  deliverables: string[];
+  timeline: string;
+  highlight: string;
+  image: string;
 }
 
+const SERVICES: ServiceItem[] = [
+  {
+    num: '01',
+    title: 'Full-Stack Web Platforms',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    description:
+      'End-to-end web applications and multi-role SaaS dashboards engineered for speed, accessibility, and long-term maintainability.',
+    deliverables: [
+      'Responsive UI & Design Systems',
+      'Type-Safe Forms (Zod + React Hook Form)',
+      'SSR / App Router Optimization',
+    ],
+    timeline: '2–5 weeks',
+    highlight: 'Production-ready React & Next.js',
+    image: '/images/services/service-fullstack.jpg',
+  },
+  {
+    num: '02',
+    title: 'Backend APIs & RBAC',
+    tags: ['Node.js', 'PostgreSQL', 'Prisma ORM'],
+    description:
+      'Secure REST APIs with role-based access control, JWT & refresh token sessions, normalized relational schemas, and audit logging.',
+    deliverables: [
+      'Multi-Role Auth (Admin / User)',
+      'Indexed PostgreSQL Schemas & Migrations',
+      'Structured Error Handling & Validation',
+    ],
+    timeline: '2–4 weeks',
+    highlight: 'Sub-100ms indexed queries',
+    image: '/images/services/service-backend.jpg',
+  },
+  {
+    num: '03',
+    title: 'Stripe & SaaS Integrations',
+    tags: ['Stripe', 'Idempotency', 'Webhooks'],
+    description:
+      'Reliable payment flows, subscription billing, Calendly scheduling, Google Maps, and asynchronous worker queues without race conditions.',
+    deliverables: [
+      'Idempotent Stripe Checkout & Webhooks',
+      'Transactional Email & Scheduled Tasks',
+      'Third-Party API Orchestration',
+    ],
+    timeline: '1–3 weeks',
+    highlight: 'Zero duplicate-charge architecture',
+    image: '/images/services/service-stripe.jpg',
+  },
+  {
+    num: '04',
+    title: 'AI & LLM Workflows',
+    tags: ['OpenAI / Gemini', 'RAG', 'WebSockets'],
+    description:
+      'Integrating LLMs directly into product workflows—automated log summarization, contextual support agents, and real-time streaming updates.',
+    deliverables: [
+      'Contextual Support & Query Parsing',
+      'Bi-Directional WebSocket Channels',
+      'Document & Exception Summarization',
+    ],
+    timeline: '2–4 weeks',
+    highlight: 'Practical AI built into business logic',
+    image: '/images/services/service-ai.jpg',
+  },
+  {
+    num: '05',
+    title: 'Deployment & Scaling',
+    tags: ['Linux / VPS', 'Nginx', 'Docker'],
+    description:
+      'Clean branch-based Git workflows, automated linting, Redis caching layers, and reliable deployments across Vercel or Linux VPS + Nginx.',
+    deliverables: [
+      'Linux VPS & Nginx Reverse Proxy',
+      'Redis Caching & Query Tuning',
+      'CI/CD & Environment Hardening',
+    ],
+    timeline: '1–2 weeks',
+    highlight: '99.9% uptime-focused delivery',
+    image: '/images/services/service-devops.jpg',
+  },
+];
+
 export function ServicesSection() {
-  const [data, setData] = useState(DEFAULT_SERVICES);
-  const { t, language } = useLanguage();
-
-  useEffect(() => {
-    async function fetchSettings() {
-      try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/site-settings`
-        );
-        if (res.ok) {
-          const json = await res.json();
-          if (json.data?.services_section) {
-            setData((prev) => ({
-              ...prev,
-              ...json.data.services_section,
-            }));
-          }
-        }
-      } catch (err) {
-        console.warn(
-          'Backend offline or unreachable, using default services section settings'
-        );
-      }
-    }
-    fetchSettings();
-  }, []);
-
-  const badgeText = language !== 'en' ? t('services.badge') : 'What I Offer';
-  const subtitleText =
-    language !== 'en' ? t('services.subheading') : data.sectionSubtitle;
+  const [openIndex, setOpenIndex] = useState<number>(-1);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
     <section
-      className="py-24 md:py-28 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 relative overflow-hidden transition-colors duration-300"
       id="services"
+      className="relative py-24 md:py-32 bg-[#faf8f6] dark:bg-[#07060a] text-slate-900 dark:text-[#f7efe9] transition-colors duration-300 border-b border-slate-200/80 dark:border-white/10 overflow-hidden"
     >
-      {/* Background ambient lighting */}
+      {/* Subtle Crimson Radial Ambient Glow on Right Edge (matching Aurem) */}
       <div
         aria-hidden="true"
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-br from-primary-600/10 via-secondary-500/5 to-transparent dark:from-primary-500/10 dark:via-secondary-500/5 blur-[160px] pointer-events-none -z-10"
+        className="pointer-events-none absolute top-1/2 -right-32 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-primary-600/10 dark:bg-[#c8102e]/18 blur-[150px]"
       />
 
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="mb-16 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-primary-50 dark:bg-slate-900 border border-primary-100 dark:border-slate-800 text-primary-600 dark:text-primary-400 text-[12px] font-semibold tracking-[0.04em] uppercase mb-4">
-            <Layers className="w-3.5 h-3.5" /> {badgeText}
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] text-slate-900 dark:text-slate-100 leading-[1.12] mb-4">
-            {language !== 'en' ? (
-              t('services.title')
-            ) : (
-              <>
-                Engineering Custom Platforms{' '}
-                <span className="text-primary-600 dark:text-primary-400">
-                  & AI Systems
-                </span>
-              </>
-            )}
-          </h2>
-          <p className="text-lg sm:text-[19px] text-slate-600 dark:text-slate-400 leading-[1.42] tracking-[-0.016em]">
-            {subtitleText}
-          </p>
+        {/* Aurem-style Section Index Bar */}
+        <div className="flex items-center gap-4 mb-12">
+          <span className="section-index text-primary-500 shrink-0">(02)</span>
+          <span className="section-index text-slate-500 dark:text-[#f7efe9]/64 shrink-0">
+            SERVICES
+          </span>
+          <span className="h-[1px] flex-1 bg-slate-200 dark:bg-white/12" />
+          <span className="section-index text-slate-400 dark:text-[#f7efe9]/45 hidden sm:inline shrink-0">
+            FIVE DISCIPLINES — ONE ENGINEER
+          </span>
         </div>
 
-        {/* 3D Service Cards Grid matching user's reference design */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {data.items?.map((item: any, i: number) => {
-            const itemKey = String(i + 1);
-            const itemTitle =
-              language !== 'en' &&
-              t(`serviceItems.${itemKey}.title`) !==
-                `serviceItems.${itemKey}.title`
-                ? t(`serviceItems.${itemKey}.title`)
-                : item.title;
-            const itemDesc =
-              language !== 'en' &&
-              t(`serviceItems.${itemKey}.description`) !==
-                `serviceItems.${itemKey}.description`
-                ? t(`serviceItems.${itemKey}.description`)
-                : item.description;
+        {/* Split Header (matching Aurem screenshot) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
+          <div className="lg:col-span-8">
+            <h2 className="font-display text-[clamp(2.4rem,5.4vw,5.5rem)] font-[600] tracking-[-0.045em] leading-[0.98] text-slate-900 dark:text-[#f7efe9]">
+              Everything your product{' '}
+              <span className="block">
+                needs to{' '}
+                <span className="font-editorial text-primary-500 dark:text-[#f4a28c]">
+                  stand out —
+                </span>
+              </span>
+              <span className="block">under one roof.</span>
+            </h2>
+          </div>
 
-            const defaultAsset = DEFAULT_3D_ASSETS[i % DEFAULT_3D_ASSETS.length];
-            const isLight =
-              item.isLight !== undefined ? item.isLight : defaultAsset.isLight;
-            const rawImg = item.image3d || defaultAsset.img;
-            const image3d = rawImg.replace(/\.jpg$/, '.png');
+          <div className="lg:col-span-4 flex flex-col items-start gap-5 pt-2">
+            <p className="text-sm sm:text-[15px] text-slate-600 dark:text-[#f7efe9]/64 leading-[1.6] max-w-xs">
+              Pick one discipline or the full stack. Every feature is engineered for reliability, performance, and clean architecture.
+            </p>
+
+            <a
+              href="https://drive.google.com/file/d/1wlKh0G_yN_v7uOFnVjonwCqk9_ROxuPB/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-[50px] pl-2 pr-6 rounded-full bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/12 hover:border-primary-500/50 inline-flex items-center gap-3 text-xs font-semibold text-slate-900 dark:text-[#f7efe9] transition-all backdrop-blur-md group"
+            >
+              <span className="w-9 h-9 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-slate-700 dark:text-[#f7efe9] group-hover:bg-primary-500 group-hover:text-white transition-colors">
+                <Download className="w-3.5 h-3.5" />
+              </span>
+              <span>Resume &amp; capabilities</span>
+            </a>
+
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-[#f7efe9] hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
+            >
+              <span>Explore all projects</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Full-Width 5-Item Accordion List */}
+        <div className="border-t border-slate-200/80 dark:border-white/12">
+          {SERVICES.map((service, idx) => {
+            const isOpen = openIndex === idx;
+            const isHovered = hoveredIndex === idx;
 
             return (
-              <ServiceCard3D
-                key={item.id || i}
-                item={item}
-                index={i}
-                itemTitle={itemTitle}
-                itemDesc={itemDesc}
-                isLight={isLight}
-                image3d={image3d}
-              />
+              <div
+                key={service.num}
+                onMouseEnter={() => setHoveredIndex(idx)}
+                onMouseLeave={() => setHoveredIndex(null)}
+                className="relative border-b border-slate-200/80 dark:border-white/12 transition-colors"
+              >
+                {/* Floating Hover Image Preview on Right (when row is collapsed & hovered) */}
+                <AnimatePresence>
+                  {isHovered && !isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.92, y: 8 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.94, y: 6 }}
+                      transition={{ duration: 0.25, ease: 'easeOut' }}
+                      className="hidden lg:block pointer-events-none absolute right-[310px] xl:right-[360px] top-1/2 -translate-y-1/2 -rotate-2 z-20 w-[200px] h-[240px] rounded-[16px] overflow-hidden border border-white/15 shadow-2xl bg-[#110d12]"
+                    >
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-br from-[#c8102e]/20 via-transparent to-[#07060a]/70" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                  className="w-full py-7 sm:py-9 grid grid-cols-[36px_1fr_auto] sm:grid-cols-[64px_1fr_auto] items-center gap-4 text-left group cursor-pointer relative z-10"
+                >
+                  <span
+                    className={`font-mono text-xs font-semibold tracking-wider tabular-nums transition-colors ${
+                      isOpen || isHovered
+                        ? 'text-primary-500'
+                        : 'text-slate-400 dark:text-[#f7efe9]/50'
+                    }`}
+                  >
+                    {service.num}
+                  </span>
+
+                  <h3
+                    className={`font-display text-[clamp(1.65rem,3.3vw,3.15rem)] font-[600] tracking-[-0.04em] leading-[1.04] transition-colors duration-200 ${
+                      isOpen || isHovered
+                        ? 'text-slate-900 dark:text-[#f7efe9]'
+                        : 'text-slate-800 dark:text-[#f7efe9]/90'
+                    }`}
+                  >
+                    {service.title}
+                  </h3>
+
+                  <div className="flex items-center justify-end gap-4 shrink-0">
+                    <div className="hidden md:flex items-center gap-2">
+                      {service.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-3.5 py-1.5 rounded-full bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/12 text-[11px] font-medium text-slate-600 dark:text-[#f7efe9]/70"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <span
+                      className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                        isOpen
+                          ? 'ember-gradient-bg border-transparent text-white shadow-lg shadow-primary-500/25'
+                          : 'border-slate-300 dark:border-white/15 text-slate-700 dark:text-[#f7efe9]/85 group-hover:border-primary-500/60 group-hover:text-primary-500'
+                      }`}
+                    >
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Expanded Panel with Description + Deliverables + Right Portrait Photo */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.32, ease: 'easeOut' }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-9 pl-0 sm:pl-[80px] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div className="lg:col-span-8 space-y-5">
+                          <p className="text-base text-slate-600 dark:text-[#f7efe9]/70 leading-[1.65] max-w-2xl">
+                            {service.description}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-700 dark:text-[#f7efe9]/85">
+                            {service.deliverables.map((item, dIdx) => (
+                              <span key={item} className="inline-flex items-center gap-2">
+                                <span className="text-primary-500 text-[10px]">✦</span>
+                                <span>{item}</span>
+                                {dIdx < service.deliverables.length - 1 && (
+                                  <span className="hidden sm:inline text-slate-300 dark:text-white/15 ml-2">
+                                    ·
+                                  </span>
+                                )}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="inline-flex items-center gap-3 pt-1">
+                            <span className="px-3.5 py-1 rounded-full ember-gradient-bg text-white text-xs font-semibold">
+                              {service.timeline}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-xs text-primary-500 font-medium">
+                              <Sparkles className="w-3.5 h-3.5" /> {service.highlight}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-4">
+                          <div className="relative h-48 sm:h-52 rounded-[16px] overflow-hidden border border-slate-200 dark:border-white/12 bg-[#110d12]">
+                            <img
+                              src={service.image}
+                              alt={service.title}
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#c8102e]/30 via-transparent to-[#07060a]/80" />
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
         </div>
@@ -327,4 +307,3 @@ export function ServicesSection() {
     </section>
   );
 }
-

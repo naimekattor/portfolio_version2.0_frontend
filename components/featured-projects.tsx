@@ -1,41 +1,20 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { ExternalLink, Github, ArrowRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Github, Sparkles } from "lucide-react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../context/language-context";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const INITIAL_PROJECTS = [
   {
-    title: "Contra Materia",
-    category: "Brand & Editorial",
+    title: "Metcoly",
+    category: "Full-Stack SaaS",
+    year: "2025",
     description:
-      "Minimalist high-concept brand identity, publication design, and visual architectural essay.",
+      "Consultation & case management platform with SUPER_ADMIN, CONSULTANT & CLIENT roles, JWT refresh tokens, Stripe webhooks with idempotency keys, Calendly scheduling, and audit logs.",
     impact:
-      "Featured in leading global design publications and achieved over 250k impressions.",
-    technologies: ["Design", "Art Direction", "Marketing", "Editorial"],
-    images: [
-      "/images/projects/contra-materia-1.jpg",
-      "/images/projects/contra-materia-2.jpg",
-    ],
-    liveUrl: "https://hokpath.com",
-    githubUrl: "#",
-    featured: true,
-  },
-  {
-    title: "Dexa Technology",
-    category: "AI Platform",
-    description:
-      "Next-generation neural AI model metrics, real-time dataset orchestration, and telemetry dashboard.",
-    impact:
-      "Reduced inference latency by 35% with sub-second distributed query analytics.",
-    technologies: ["Next.js", "AI Systems", "TypeScript", "Tailwind CSS"],
+      "Normalized Prisma/PostgreSQL schemas with composite indexes and idempotent Stripe payments.",
+    technologies: ["Node.js", "Express", "TypeScript", "PostgreSQL", "Prisma", "Stripe"],
     images: [
       "/images/projects/dexa-tech-1.jpg",
       "/images/projects/dexa-tech-2.jpg",
@@ -45,24 +24,43 @@ const INITIAL_PROJECTS = [
     featured: true,
   },
   {
-    title: "Mana Hotels",
-    category: "Luxury Hospitality",
+    title: "WorkForceFlow AI",
+    category: "Multi-Stage Approval SaaS",
+    year: "2025",
     description:
-      "Bespoke digital guest experience and brand ecosystem for boutique luxury hotels.",
+      "Engineered an automated document lifecycle (Draft, Pending Review, Approved, Billed) with tax calculations, tokenized public approval links, and optimistic REST dashboards.",
     impact:
-      "Increased direct guest reservations by 48% with frictionless mobile booking flows.",
-    technologies: ["React", "Hospitality", "UI/UX", "Brand System"],
+      "External stakeholders review and approve agreements via tokenized links without an account.",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Tailwind CSS"],
+    images: [
+      "/images/projects/contra-materia-1.jpg",
+      "/images/projects/contra-materia-2.jpg",
+    ],
+    liveUrl: "https://workforceflowai.vercel.app/",
+    githubUrl: "https://github.com/naimekattor",
+    featured: true,
+  },
+  {
+    title: "Digaxy Logistics",
+    category: "Real-Time AI Platform",
+    year: "2025",
+    description:
+      "Real-time logistics & AI support platform with bi-directional WebSocket shipment updates, LLM exception log summarization, and Google Maps API integration with retry logic.",
+    impact:
+      "Instant bi-directional WebSocket tracking paired with automated LLM support workflows.",
+    technologies: ["Next.js", "TypeScript", "Node.js", "WebSockets", "Google Maps API"],
     images: [
       "/images/projects/mana-hotels-1.jpg",
       "/images/projects/mana-hotels-2.jpg",
     ],
-    liveUrl: "https://loquacious-cucurucho-76d0bb.netlify.app/",
-    githubUrl: "#",
+    liveUrl: "https://digaxy.netlify.app/",
+    githubUrl: "https://github.com/naimekattor",
     featured: true,
   },
   {
     title: "Islamic Knowledge Center",
     category: "Web Platform",
+    year: "2024",
     description:
       "Engineered a high-performance verification platform featuring authentic texts and search indexing.",
     impact:
@@ -76,23 +74,184 @@ const INITIAL_PROJECTS = [
     githubUrl: "#",
     featured: true,
   },
-  {
-    title: "Refabry E-commerce",
-    category: "E-Commerce",
-    description:
-      "Designed a minimalist, high-conversion shopping experience with optimized state management.",
-    impact:
-      "Boosted user checkout conversion by 40% through intuitive, mobile-first design.",
-    technologies: ["React", "Node.js", "Tailwind CSS", "Redux"],
-    images: [
-      "/refabry.png",
-      "/images/projects/dexa-tech-2.jpg",
-    ],
-    liveUrl: "https://loquacious-cucurucho-76d0bb.netlify.app/",
-    githubUrl: "#",
-    featured: true,
-  },
 ];
+
+function StackingProjectCard({
+  project,
+  index,
+  total,
+}: {
+  project: any;
+  index: number;
+  total: number;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+
+  const techList = project.technologies || project.tech || [];
+  const primaryImg =
+    (project.images && project.images[0]) ||
+    project.image ||
+    "/images/projects/dexa-tech-1.jpg";
+  const liveLink = project.liveUrl || "#";
+  const githubLink = project.githubUrl || "#";
+  const indexLabel = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(
+    2,
+    "0"
+  )}`;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseEnter={(e) => {
+        handleMouseMove(e);
+        setHovered(true);
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setHovered(false)}
+      style={{ top: `${88 + index * 18}px` }}
+      className="sticky group relative w-full min-h-[460px] md:min-h-[540px] rounded-[24px] md:rounded-[28px] overflow-hidden bg-[#110d12] border border-slate-200/40 dark:border-white/12 shadow-2xl flex flex-col justify-between p-6 sm:p-8 md:p-10"
+    >
+      {/* Layer 1: Base Duotone Crimson-Ember Image */}
+      <img
+        src={primaryImg}
+        alt={project.title}
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover grayscale contrast-110 brightness-[0.72] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+      />
+
+      {/* Crimson-Ember Duotone Wash over Base Image */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-br from-[#c8102e]/55 via-[#5c0b16]/45 to-[#07060a]/85 mix-blend-multiply pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#ff5a2a]/12 mix-blend-color pointer-events-none"
+      />
+
+      {/* Layer 2: Circular Cursor Color-Reveal Lens (shows original full-color image inside circle) */}
+      <img
+        src={primaryImg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-[clip-path,opacity] duration-300 ease-out"
+        style={{
+          opacity: hovered ? 1 : 0,
+          clipPath: hovered
+            ? "circle(165px at var(--mx, 50%) var(--my, 50%))"
+            : "circle(0px at var(--mx, 50%) var(--my, 50%))",
+        }}
+      />
+
+      {/* Subtle Lens Ring Highlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute w-[330px] h-[330px] rounded-full border border-white/25 shadow-[0_0_40px_rgba(255,255,255,0.08)] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200"
+        style={{
+          left: "var(--mx, 50%)",
+          top: "var(--my, 50%)",
+          opacity: hovered ? 1 : 0,
+        }}
+      />
+
+      {/* Bottom Readability Scrim */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#07060a]/95 via-[#07060a]/35 to-transparent pointer-events-none"
+      />
+
+      {/* Top Row: Index + Category + Quick Links */}
+      <div className="relative z-10 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-primary-400 font-mono text-[11px] font-semibold tracking-wider">
+            {indexLabel}
+          </span>
+          {project.category && (
+            <span className="px-3.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[#f7efe9]/90 text-[11px] font-semibold uppercase tracking-wider">
+              {project.category}
+            </span>
+          )}
+          {project.year && (
+            <span className="hidden sm:inline-block px-3 py-1 rounded-full ember-gradient-bg text-white text-[11px] font-semibold tracking-wider">
+              {project.year}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2">
+          {githubLink && githubLink !== "#" && (
+            <a
+              href={githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-all hover:scale-105"
+              title="View Source Code"
+              aria-label={`${project.title} source code`}
+            >
+              <Github className="w-4 h-4" />
+            </a>
+          )}
+          {liveLink && liveLink !== "#" && (
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-10 px-4 rounded-full ember-gradient-bg text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 shadow-lg shadow-primary-500/25 hover:opacity-95 transition-all"
+            >
+              <span>Live</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Row: Title + Description + Glassmorphic Impact Box */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mt-16">
+        <div className="lg:col-span-8">
+          <h3 className="font-display text-[clamp(2rem,4.4vw,4rem)] font-[600] tracking-[-0.045em] leading-[0.98] text-[#f7efe9] mb-3">
+            {project.title}
+          </h3>
+          <p className="text-sm sm:text-base text-[#f7efe9]/78 max-w-2xl leading-[1.6] mb-5">
+            {project.description}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {techList.slice(0, 6).map((tech: string) => (
+              <span
+                key={tech}
+                className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-medium text-[#f7efe9]/90"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {project.impact && (
+          <div className="lg:col-span-4">
+            <div className="p-4 sm:p-5 rounded-[14px] bg-black/50 backdrop-blur-xl border border-white/15">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-400 mb-1.5">
+                <Sparkles className="w-3 h-3" /> Key Outcome
+              </div>
+              <p className="text-xs sm:text-sm font-medium text-[#f7efe9] leading-snug">
+                {project.impact}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function FeaturedProjects() {
   const { t, language } = useLanguage();
@@ -107,266 +266,78 @@ export function FeaturedProjects() {
         if (res.ok) {
           const json = await res.json();
           if (json.data && json.data.length > 0) {
-            const backendProjects = json.data.map((p: any, idx: number) => {
-              const imgs =
+            const backendProjects = json.data.map((p: any) => ({
+              ...p,
+              images:
                 p.images && p.images.length > 0
-                  ? [...p.images]
-                  : [p.image || "/hokpath.png"];
-              if (imgs.length === 1) {
-                const hoverFallbacks = [
-                  "/images/projects/contra-materia-2.jpg",
-                  "/images/projects/islamic-center-2.jpg",
-                  "/images/projects/dexa-tech-2.jpg",
-                  "/images/projects/mana-hotels-2.jpg",
-                ];
-                imgs.push(hoverFallbacks[idx % hoverFallbacks.length]);
-              }
-              return { ...p, images: imgs };
-            });
-
-            // If backend has fewer than 4 items, supplement with showcase items for smooth horizontal scroll
-            if (backendProjects.length < 4) {
-              const existingTitles = new Set(
-                backendProjects.map((p: any) => p.title.toLowerCase())
-              );
-              const complementary = INITIAL_PROJECTS.filter(
-                (p) => !existingTitles.has(p.title.toLowerCase())
-              );
-              setProjects([...backendProjects, ...complementary]);
-            } else {
-              setProjects(backendProjects);
-            }
+                  ? p.images
+                  : [p.image || "/hokpath.png"],
+            }));
+            setProjects(backendProjects.slice(0, 4));
           }
         }
-      } catch (err) {
-        console.warn("Backend offline or unreachable, using default featured projects");
+      } catch {
+        console.warn("Backend offline or unreachable, using default projects");
       }
     }
     loadProjects();
   }, []);
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const pinWrapperRef = useRef<HTMLDivElement>(null);
-  const scrollTrackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (projects.length === 0) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const track = scrollTrackRef.current;
-      const pinWrapper = pinWrapperRef.current;
-      const section = sectionRef.current;
-      if (!track || !pinWrapper || !section) return;
-
-      const mm = gsap.matchMedia();
-
-      // Desktop & Tablet (>= 768px): Pinned horizontal scroll scrubbing on vertical scroll
-      mm.add("(min-width: 768px)", () => {
-        const getScrollAmount = () => {
-          const amount = track.scrollWidth - window.innerWidth + 60;
-          return amount > 0 ? amount : 0;
-        };
-
-        const scrollAmount = getScrollAmount();
-
-        if (scrollAmount > 0) {
-          gsap.to(track, {
-            x: () => -getScrollAmount(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              pin: pinWrapper,
-              pinSpacing: true,
-              start: "top top",
-              end: () => `+=${getScrollAmount() * 1.15}`,
-              scrub: 1,
-              invalidateOnRefresh: true,
-              anticipatePin: 1,
-            },
-          });
-        }
-      });
-
-      // Mobile (< 768px): clear props so touch scroll works naturally
-      mm.add("(max-width: 767px)", () => {
-        gsap.set(track, { clearProps: "all" });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [projects]);
-
   return (
     <section
       id="projects"
-      ref={sectionRef}
-      className="relative bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300"
+      className="relative py-24 md:py-28 bg-[#faf8f6] dark:bg-[#07060a] text-slate-900 dark:text-[#f7efe9] transition-colors duration-300 border-b border-slate-200/80 dark:border-white/10"
     >
-      <div ref={pinWrapperRef} className="py-12 lg:py-16 overflow-hidden w-full">
-        {/* Horizontal Cards Viewport */}
-        <div className="w-full h-[520px] sm:h-[580px] lg:h-[620px] overflow-x-auto md:overflow-hidden snap-x snap-mandatory md:snap-none scrollbar-none py-2">
-          <div
-            ref={scrollTrackRef}
-            className="flex h-full w-max"
-          >
-          {projects.map((project, i) => {
-            const techList = project.technologies || project.tech || [];
-            const primaryImg =
-              (project.images && project.images[0]) ||
-              project.image ||
-              "/images/projects/contra-materia-1.jpg";
-            const secondaryImg =
-              (project.images && project.images[1]) ||
-              (project.images && project.images[0]) ||
-              "/images/projects/contra-materia-2.jpg";
-            const liveLink = project.liveUrl || "#";
-            const githubLink = project.githubUrl || "#";
+      <div className="container mx-auto px-6">
+        {/* Aurem-style Section Index Bar & Editorial Heading */}
+        <div className="mb-14">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="section-index text-primary-500 shrink-0">(01)</span>
+            <span className="section-index text-slate-500 dark:text-[#f7efe9]/64 shrink-0">
+              {language !== "en" ? t("projectsPage.badge") : "SELECTED WORK"}
+            </span>
+            <span className="h-[1px] flex-1 bg-slate-200 dark:bg-white/12" />
+            <span className="section-index text-slate-400 dark:text-[#f7efe9]/45 hidden sm:inline shrink-0">
+              2023 — 2026
+            </span>
+          </div>
 
-            return (
-              <div
-                key={project.id || project.slug || i}
-                className="shrink-0 h-full snap-center"
-                style={{
-                  width: "750px",
-                  maxWidth: "92vw",
-                  height: "100%",
-                  padding: "0 15px",
-                }}
-              >
-                <div
-                  onClick={() => {
-                    if (liveLink && liveLink !== "#") {
-                      window.open(liveLink, "_blank", "noopener,noreferrer");
-                    }
-                  }}
-                  className="group relative w-full h-full rounded-[28px] sm:rounded-[32px] overflow-hidden bg-slate-900 border border-slate-200/50 dark:border-white/10 shadow-2xl select-none cursor-pointer transition-transform duration-500 hover:scale-[1.01]"
-                >
-                  {/* Primary Image: visible initially, zooms & fades on hover */}
-                  <img
-                    src={primaryImg}
-                    alt={project.title}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-0"
-                  />
-
-                  {/* Secondary Image: crossfades in on hover */}
-                  <img
-                    src={secondaryImg}
-                    alt={`${project.title} alternate view`}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out scale-105 opacity-0 group-hover:scale-100 group-hover:opacity-100"
-                  />
-
-                  {/* Soft Vignette Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none transition-opacity duration-500 group-hover:from-black/90 group-hover:via-black/35" />
-
-                  {/* Top Overlay: Category Tag & Quick Action Buttons */}
-                  <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-20 pointer-events-none">
-                    {project.category && (
-                      <span className="px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white/90 text-[11px] font-semibold uppercase tracking-wider shadow-md">
-                        {project.category}
-                      </span>
-                    )}
-                    <div className="flex items-center gap-2 pointer-events-auto ml-auto">
-                      {githubLink && githubLink !== "#" && (
-                        <a
-                          href={githubLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/90 hover:text-white hover:scale-105 transition-all shadow-md"
-                          title="Source Code"
-                        >
-                          <Github className="w-4 h-4" />
-                        </a>
-                      )}
-                      {liveLink && liveLink !== "#" && (
-                        <a
-                          href={liveLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/90 hover:text-white hover:scale-105 transition-all shadow-md"
-                          title="Live Demo"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Hover Skills/Tags Stack: pops up directly above bottom pill */}
-                  <div className="absolute bottom-[84px] sm:bottom-[92px] left-6 sm:left-8 flex flex-col items-start gap-2 z-20 pointer-events-none">
-                    {techList.slice(0, 4).map((tech: string, j: number) => (
-                      <span
-                        key={j}
-                        style={{
-                          transitionDelay: `${j * 65}ms`,
-                        }}
-                        className="px-4 py-2 bg-white text-slate-950 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-lg transform transition-all duration-300 ease-out opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Bottom Pill: Title & Arrow */}
-                  <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-auto z-20">
-                    <div className="inline-flex items-center justify-between gap-4 px-5 py-3 rounded-2xl bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/20 group-hover:border-white/40 text-white font-semibold text-xs sm:text-sm tracking-wider uppercase shadow-xl transition-all duration-300 group-hover:shadow-2xl">
-                      <span className="truncate max-w-[240px] sm:max-w-none">
-                        {project.title}
-                      </span>
-                      <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/25 transition-all duration-300 group-hover:translate-x-1 shrink-0">
-                        <ArrowRight className="w-3.5 h-3.5 text-white" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-
-          {/* Final Card: { MORE PROJECTS } */}
-          <div
-            className="shrink-0 h-full snap-center"
-            style={{
-              width: "750px",
-              maxWidth: "92vw",
-              height: "100%",
-              padding: "0 15px",
-            }}
-          >
-            <Link href="/projects" className="block w-full h-full">
-              <div className="group relative w-full h-full rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#a67a3b] hover:bg-[#8e662e] border border-[#a67a3b]/40 shadow-2xl select-none cursor-pointer transition-all duration-500 hover:scale-[1.01] flex items-center justify-center p-8 sm:p-12">
-                {/* Subtle Ambient Radial Highlight on Hover */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-radial from-white/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                />
-
-                {/* Center Content: { MORE PROJECTS } */}
-                <div className="relative z-10 flex items-center justify-center gap-3 sm:gap-4 md:gap-5 text-2xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-[0.06em] text-white">
-                  <span className="font-mono text-white/70 transition-transform duration-300 group-hover:-translate-x-2.5">
-                    &#123;
-                  </span>
-                  <span className="transition-transform duration-300 group-hover:scale-[1.03]">
-                    MORE PROJECTS
-                  </span>
-                  <span className="font-mono text-white/70 transition-transform duration-300 group-hover:translate-x-2.5">
-                    &#125;
-                  </span>
-                </div>
-              </div>
-            </Link>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="section-heading text-slate-900 dark:text-[#f7efe9]">
+              Selected{" "}
+              <span className="font-editorial text-primary-500 dark:text-[#f4a28c]">
+                Work.
+              </span>
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 dark:text-[#f7efe9]/64 max-w-md leading-[1.65]">
+              Production SaaS platforms, multi-role backends, and real-time AI systems shipped end to end.
+            </p>
           </div>
         </div>
+
+        {/* Sticky Stacking Case-Study Cards */}
+        <div className="space-y-8">
+          {projects.map((project, i) => (
+            <StackingProjectCard
+              key={project.id || project.slug || i}
+              project={project}
+              index={i}
+              total={projects.length}
+            />
+          ))}
+        </div>
+
+        {/* Bottom CTA to All Projects */}
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/projects"
+            className="h-[46px] px-7 rounded-full bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/15 hover:border-primary-500/50 text-slate-900 dark:text-[#f7efe9] text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-sm"
+          >
+            <span>Explore All Projects</span>
+            <ArrowUpRight className="w-4 h-4 text-primary-500" />
+          </Link>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
 }

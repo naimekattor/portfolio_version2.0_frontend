@@ -1,40 +1,49 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import localFont from "next/font/local";
+import { Bricolage_Grotesque, Manrope, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "../components/theme-provider";
 import { LanguageProvider } from "../context/language-context";
 import { FloatingSideToolbar } from "../components/floating-side-toolbar";
 import { AnalyticsTracker } from "../components/analytics-tracker";
 import { Analytics } from "@vercel/analytics/next";
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  weight: ["400", "500", "600", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://naimdev-hazel.vercel.app/"),
 
   title: {
-    default: "Naim Hossen | Frontend Developer",
+    default: "Naim Hossen | Full Stack & AI Engineer",
     template: "%s | Naim Hossen",
   },
 
   description:
-    "Naim Hossen is a frontend developer specializing in Next.js, React, TypeScript, and modern web applications.",
+    "Naim Hossen is a Full Stack & AI Engineer shipping production web applications with React, Next.js, Node.js, TypeScript, PostgreSQL, and AI/LLM integrations.",
 
   keywords: [
     "Naim Hossen",
-    "Frontend Developer",
+    "Full Stack & AI Engineer",
     "Next.js Developer",
-    "React Developer",
+    "Node.js Developer",
     "TypeScript Developer",
+    "PostgreSQL",
   ],
 
   authors: [
@@ -49,9 +58,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Naim Hossen | Frontend Developer",
+    title: "Naim Hossen | Full Stack & AI Engineer",
     description:
-      "Frontend developer specializing in Next.js, React and TypeScript.",
+      "Full Stack & AI Engineer specializing in Next.js, React, Node.js, TypeScript, PostgreSQL, and AI-integrated platforms.",
     url: "https://naimdev-hazel.vercel.app/",
     siteName: "Naim Hossen",
     type: "website",
@@ -64,18 +73,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <meta
         name="google-site-verification"
         content="DM4k-Q6VQBItqCk_r-fWuYEspIJTaFJ8Dg_BneuaJPI"
       />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${bricolage.variable} ${manrope.variable} ${instrumentSerif.variable} antialiased`}
       >
         <LanguageProvider>
           <ThemeProvider
             attribute="class"
-            defaultTheme="light"
+            defaultTheme="dark"
+            storageKey="naim-theme"
             enableSystem={false}
             disableTransitionOnChange
           >

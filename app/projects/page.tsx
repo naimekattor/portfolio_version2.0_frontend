@@ -10,47 +10,47 @@ import { useLanguage } from '@/context/language-context';
 const DEFAULT_PROJECTS = [
   {
     id: '1',
-    title: 'Enterprise AI Automation Engine',
-    slug: 'ai-automation-engine',
+    title: 'Metcoly — Consultation & Case Management',
+    slug: 'metcoly',
     description:
-      'High-throughput LLM workflow extraction engine reducing manual processing time by 85%. Built with Next.js, FastAPI, Redis, and LangChain.',
-    impact: '85% Efficiency Boost',
-    category: 'AI / ML',
-    technologies: ['Next.js', 'Python', 'LangChain', 'Redis', 'PostgreSQL'],
-    images: ['https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop'],
-    githubUrl: 'https://github.com/naimekattor',
-    liveUrl: 'https://example.com',
+      'Architected the full backend with SUPER_ADMIN, CONSULTANT, and CLIENT roles, JWT with refresh tokens, Stripe payment flows with webhooks & idempotency keys, Calendly scheduling, analytics, and audit logs.',
+    impact: 'RBAC + Idempotent Stripe',
+    category: 'Full-Stack SaaS',
+    technologies: ['Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'Prisma', 'Stripe'],
+    images: ['https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop'],
+    githubUrl: 'https://github.com/naimekattor/metcoly',
+    liveUrl: 'https://metcoly.vercel.app/',
   },
   {
     id: '2',
-    title: 'Microservices Cloud Platform',
-    slug: 'microservices-cloud-platform',
+    title: 'WorkForceFlow AI — Multi-Stage Approval SaaS',
+    slug: 'workforceflow-ai',
     description:
-      'Decoupled microservice architecture handling high concurrency requests with sub-50ms latency using Node.js, Docker, and Kafka.',
-    impact: '60% Latency Reduction',
-    category: 'Microservices',
-    technologies: ['Node.js', 'Express', 'Docker', 'Kafka', 'PostgreSQL'],
-    images: ['https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop'],
+      'Engineered an automated document lifecycle (Draft, Pending Review, Approved, Billed) with tax calculations, tokenized public approval links for external stakeholders, and responsive admin dashboards.',
+    impact: 'Automated Approval Lifecycle',
+    category: 'AI / SaaS',
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Tailwind CSS'],
+    images: ['https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop'],
     githubUrl: 'https://github.com/naimekattor',
-    liveUrl: 'https://example.com',
+    liveUrl: 'https://workforceflowai.vercel.app/',
   },
   {
     id: '3',
-    title: 'Real-Time Analytics Dashboard',
-    slug: 'realtime-analytics-dashboard',
+    title: 'Digaxy Logistics — Real-Time AI Support',
+    slug: 'digaxy-logistics',
     description:
-      'Interactive real-time monitoring dashboard supporting live WebSocket streams and retention analytics visualizations.',
-    impact: '10M+ Events/Day',
-    category: 'Web App',
-    technologies: ['React', 'TypeScript', 'Socket.IO', 'Tailwind CSS'],
-    images: ['https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop'],
+      'Built bi-directional WebSocket channels for instant shipment updates, integrated LLM endpoints to parse user queries & summarize exception logs, and connected Google Maps APIs with retry logic.',
+    impact: 'Real-Time WebSockets + LLM',
+    category: 'Real-Time & AI',
+    technologies: ['Next.js', 'TypeScript', 'Node.js', 'WebSockets', 'Google Maps API'],
+    images: ['https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop'],
     githubUrl: 'https://github.com/naimekattor',
-    liveUrl: 'https://example.com',
+    liveUrl: 'https://digaxy.netlify.app/',
   },
 ];
 
 export default function ProjectsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [projects, setProjects] = useState<any[]>(DEFAULT_PROJECTS);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -91,20 +91,37 @@ export default function ProjectsPage() {
   });
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-300">
+    <main className="min-h-screen bg-[#faf8f6] dark:bg-[#07060a] text-slate-900 dark:text-[#f7efe9] flex flex-col transition-colors duration-300">
       <Navbar />
 
       {/* Hero Header */}
-      <section className="pt-36 pb-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+      <section className="pt-36 pb-16 bg-[#faf8f6] dark:bg-[#07060a] border-b border-slate-200/80 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-primary-50 dark:bg-slate-800 border border-primary-100 dark:border-slate-700 text-primary-600 text-xs font-semibold uppercase tracking-wider mb-4">
-              <FolderGit2 className="w-3.5 h-3.5" /> {t('projectsPage.badge')}
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-slate-900 dark:text-slate-100 leading-[1.08] mb-4">
-              {t('projectsPage.title')}
+          <div className="flex items-center gap-4 mb-8">
+            <span className="section-index text-primary-500 shrink-0">(01)</span>
+            <span className="section-index text-slate-500 dark:text-[#f7efe9]/64 shrink-0">
+              {t('projectsPage.badge')}
+            </span>
+            <span className="h-[1px] flex-1 bg-slate-200 dark:bg-white/12" />
+            <span className="section-index text-slate-400 dark:text-[#f7efe9]/45 hidden sm:inline shrink-0">
+              2023 — 2026
+            </span>
+          </div>
+
+          <div className="max-w-4xl">
+            <h1 className="font-display text-[clamp(2.6rem,5.2vw,5rem)] font-[650] tracking-[-0.045em] text-slate-900 dark:text-[#f7efe9] leading-[0.95] mb-5">
+              {language !== 'en' ? (
+                t('projectsPage.title')
+              ) : (
+                <>
+                  Selected{' '}
+                  <span className="font-editorial text-primary-500 dark:text-[#f4a28c]">
+                    Projects.
+                  </span>
+                </>
+              )}
             </h1>
-            <p className="text-lg md:text-xl font-normal text-slate-600 dark:text-slate-300 leading-[1.47] tracking-[-0.015em]">
+            <p className="text-base sm:text-lg md:text-[19px] font-normal text-slate-600 dark:text-[#f7efe9]/64 leading-[1.65] max-w-2xl">
               {t('projectsPage.subheading')}
             </p>
           </div>
@@ -112,7 +129,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Filter Bar */}
-      <section className="py-8 bg-slate-100/70 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 sticky top-[73px] z-30 backdrop-blur-md">
+      <section className="py-6 bg-[#faf8f6]/85 dark:bg-[#07060a]/85 border-b border-slate-200/80 dark:border-white/10 sticky top-[73px] z-30 backdrop-blur-xl">
         <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
@@ -168,7 +185,7 @@ export default function ProjectsPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-50 to-slate-200 dark:from-slate-800 dark:to-slate-900 text-primary-600 font-semibold text-lg">
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-50 to-slate-200 dark:from-slate-800 dark:to-slate-900 text-primary-600 dark:text-primary-400 font-semibold text-lg">
                           {project.title}
                         </div>
                       )}
@@ -180,13 +197,13 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="p-6">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-primary-600 mb-2 block">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2 block">
                         {project.category || 'Web App'}
                       </span>
-                      <h3 className="text-xl font-semibold tracking-[-0.015em] leading-[1.25] text-slate-900 dark:text-slate-100 mb-2.5 group-hover:text-primary-600 transition-colors">
+                      <h3 className="font-display text-2xl font-[600] tracking-[-0.03em] leading-[1.12] text-slate-900 dark:text-[#f7efe9] mb-2.5 group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors">
                         {project.title}
                       </h3>
-                      <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-5 line-clamp-3">
+                      <p className="text-slate-600 dark:text-[#f7efe9]/64 text-sm leading-[1.6] mb-5 line-clamp-3">
                         {project.description}
                       </p>
 
@@ -207,13 +224,13 @@ export default function ProjectsPage() {
                   </div>
 
                   {/* Actions Footer */}
-                  <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-4">
+                  <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mt-2">
                     {project.liveUrl ? (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-800 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 transition-colors"
                       >
                         {t('projectsPage.liveDemo')} <ExternalLink className="w-3.5 h-3.5" />
                       </a>
