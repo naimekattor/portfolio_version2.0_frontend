@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { motion } from 'framer-motion';
-import { Bot, User, Copy, Check } from 'lucide-react';
+import { User, Copy, Check } from 'lucide-react';
 import { ChatMessage as IChatMessage } from '../../types/ai';
 import { ProjectCard } from './project-card';
+import { AiEmblem } from './ai-emblem';
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -33,22 +34,22 @@ export function ChatMessage({ message }: ChatMessageProps) {
       >
         {/* Avatar */}
         <div
-          className={`shrink-0 flex items-center justify-center w-8 h-8 rounded-[6px] shadow-sm border ${
+          className={`shrink-0 flex items-center justify-center w-8 h-8 rounded-[8px] shadow-sm border ${
             isUser
-              ? 'bg-primary-600 border-primary-700 text-white'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-primary-600 dark:text-primary-400'
+              ? 'ember-gradient-bg border-transparent text-white'
+              : 'bg-white dark:bg-white/[0.06] border-slate-200 dark:border-white/12 text-primary-500 dark:text-[#ff7447]'
           }`}
         >
-          {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+          {isUser ? <User className="w-4 h-4" /> : <AiEmblem className="w-4 h-4" />}
         </div>
 
         {/* Bubble */}
         <div className="flex flex-col gap-2 min-w-0">
           <div
-            className={`relative group px-4 py-3 text-sm leading-relaxed rounded-[6px] shadow-sm ${
+            className={`relative group px-4 py-3 text-sm leading-relaxed rounded-[12px] shadow-sm ${
               isUser
-                ? 'bg-primary-600 text-white'
-                : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800'
+                ? 'ember-gradient-bg text-white'
+                : 'bg-white dark:bg-white/[0.05] text-slate-800 dark:text-[#f7efe9] border border-slate-200 dark:border-white/10'
             }`}
           >
             {message.isStreaming && !message.content ? (
@@ -67,7 +68,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
             {!isUser && message.content && (
               <button
                 onClick={handleCopy}
-                className="absolute top-2 right-2 p-1 rounded-[4px] bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute top-2 right-2 p-1 rounded-[4px] bg-slate-100 dark:bg-white/10 text-slate-400 hover:text-slate-700 dark:hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
                 title="Copy response"
                 aria-label="Copy response"
               >

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Bot, Code, Briefcase, Cpu } from 'lucide-react';
+import { Code, Briefcase, Cpu } from 'lucide-react';
+import { AiEmblem } from './ai-emblem';
 
 interface ChatEmptyStateProps {
   onSuggestionClick: (suggestion: string) => void;
@@ -33,18 +34,18 @@ export function ChatEmptyState({ onSuggestionClick }: ChatEmptyStateProps) {
         transition={{ duration: 0.4 }}
         className="mb-8"
       >
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-[6px] bg-primary-50 dark:bg-primary-900 text-primary-600 dark:text-primary-400 mb-6 shadow-sm">
-          <Bot className="w-8 h-8" />
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-[14px] ember-gradient-bg text-white mb-4 shadow-xl shadow-primary-500/30">
+          <AiEmblem className="w-7 h-7" />
         </div>
-        <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-2 tracking-[-0.015em]">
-          Explore my work with AI
+        <h3 className="font-display text-xl font-semibold text-slate-900 dark:text-[#f7efe9] mb-1.5">
+          Naim Intelligence
         </h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-[280px] mx-auto leading-relaxed">
+        <p className="text-xs text-slate-500 dark:text-[#f7efe9]/60 max-w-[300px] mx-auto leading-relaxed">
           Ask about my projects, technologies, experience, or the kind of work I build.
         </p>
       </motion.div>
 
-      <div className="w-full max-w-[320px] flex flex-col gap-2">
+      <div className="w-full max-w-[360px] flex flex-col gap-2">
         {SUGGESTIONS.map((suggestion, idx) => (
           <motion.button
             key={idx}
@@ -52,9 +53,9 @@ export function ChatEmptyState({ onSuggestionClick }: ChatEmptyStateProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.1 + idx * 0.05 }}
             onClick={() => onSuggestionClick(suggestion.text)}
-            className="flex items-center gap-3 w-full p-3.5 text-left text-sm rounded-[6px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-900/50 hover:text-primary-700 dark:hover:text-primary-300 transition-all shadow-sm"
+            className="flex items-center gap-3 w-full px-3.5 py-2.5 text-left text-xs rounded-[10px] bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#f7efe9]/85 hover:border-primary-500/50 hover:bg-primary-50 dark:hover:bg-white/[0.08] hover:text-primary-700 dark:hover:text-white transition-all shadow-2xs cursor-pointer"
           >
-            <span className="text-primary-500 dark:text-primary-400">
+            <span className="text-primary-500 dark:text-[#ff7447]">
               {suggestion.icon}
             </span>
             <span className="font-medium">{suggestion.text}</span>

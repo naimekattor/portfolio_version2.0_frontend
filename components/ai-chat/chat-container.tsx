@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X } from 'lucide-react';
 import { useAiChat } from '../../hooks/use-ai-chat';
 import { ChatHeader } from './chat-header';
 import { ChatEmptyState } from './chat-empty-state';
@@ -12,78 +11,57 @@ import { ChatMessage } from './chat-message';
 export default function ChatContainer() {
   const [isOpen, setIsOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  
+
   const {
     messages,
     isLoading,
     error,
     sendMessage,
-    resetChat
+    resetChat,
   } = useAiChat();
 
-  // Scroll to bottom when messages change
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isOpen]);
 
-  const handleSuggestionClick = (suggestion: string) => {
-    sendMessage(suggestion);
+  const handleSend = (text: string) => {
+    setIsOpen(true);
+    sendMessage(text);
   };
 
   return (
-    <>
-      {/* Floating Toggle Button */}
-      <motion.button
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-[6px] shadow-2xl transition-colors ${
-          isOpen
-            ? 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-            : 'bg-primary-600 hover:bg-primary-700 text-white shadow-primary-600/30'
-        }`}
-        aria-label={isOpen ? "Close AI Chat" : "Open AI Chat"}
-      >
-        {isOpen ? (
-          <X className="w-6 h-6" />
-        ) : (
-          <MessageCircle className="w-6 h-6" />
-        )}
-      </motion.button>
-
-      {/* Chat Window */}
+    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-[560px]">
+      {/* Expanding Frosted-Glass Output Panel (directly above the bottom input bar) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95, transition: { duration: 0.2 } }}
-            className="fixed bottom-24 right-6 z-50 flex flex-col w-[calc(100vw-3rem)] sm:w-[440px] h-[600px] max-h-[calc(100vh-8rem)] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-[6px] shadow-2xl ring-1 ring-slate-900/5 overflow-hidden"
+            exit={{ opacity: 0, y: 14, scale: 0.97, transition: { duration: 0.18 } }}
+            transition={{ duration: 0.24, ease: 'easeOut' }}
+            className="mb-3 flex flex-col h-[460px] max-h-[calc(100vh-11rem)] rounded-[20px] bg-white/80 dark:bg-[#140e14]/75 backdrop-blur-2xl backdrop-saturate-150 border border-slate-900/10 dark:border-white/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_56px_-12px_rgba(0,0,0,0.65)] overflow-hidden"
           >
             <ChatHeader onClose={() => setIsOpen(false)} />
 
-            {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto bg-slate-50/50 dark:bg-slate-950/50 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
+            <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-white/15">
               {messages.length === 0 ? (
-                <ChatEmptyState onSuggestionClick={handleSuggestionClick} />
+                <ChatEmptyState onSuggestionClick={handleSend} />
               ) : (
-                <div className="flex flex-col gap-6 p-6">
+                <div className="flex flex-col gap-5 p-5">
                   {messages.map((msg) => (
                     <ChatMessage key={msg.id} message={msg} />
                   ))}
-                  
+
                   {error && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="p-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-[6px] dark:bg-red-950/20 dark:text-red-400 dark:border-red-900/30 text-center"
+                      className="p-4 text-sm text-primary-700 bg-primary-50 border border-primary-200 rounded-[12px] dark:bg-primary-900/30 dark:text-[#f4a28c] dark:border-primary-500/30 text-center"
                     >
                       {error}
-                      <button 
+                      <button
                         onClick={resetChat}
                         className="block w-full mt-2 text-xs font-semibold hover:underline"
                       >
@@ -91,16 +69,22 @@ export default function ChatContainer() {
                       </button>
                     </motion.div>
                   )}
-                  
+
                   <div ref={messagesEndRef} />
                 </div>
               )}
             </div>
-
-            <ChatInput onSend={sendMessage} isLoading={isLoading} />
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+
+      {/* Always-Visible Bottom-Center Frosted-Glass Input Bar (matches top navbar width) */}
+      <ChatInput
+        onSend={handleSend}
+        onFocusInput={() => setIsOpen(true)}
+        isLoading={isLoading}
+        isOpen={isOpen}
+      />
+    </div>
   );
 }

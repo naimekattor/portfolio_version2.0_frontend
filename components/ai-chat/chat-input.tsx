@@ -1,13 +1,22 @@
 import { useState, useRef, useEffect, KeyboardEvent } from 'react';
-import { Send, Loader2 } from 'lucide-react';
+import { ArrowUpRight, Loader2 } from 'lucide-react';
+import { AiEmblem } from './ai-emblem';
 
 interface ChatInputProps {
   onSend: (message: string) => void;
+  onFocusInput?: () => void;
   isLoading: boolean;
+  isOpen?: boolean;
   disabled?: boolean;
 }
 
-export function ChatInput({ onSend, isLoading, disabled = false }: ChatInputProps) {
+export function ChatInput({
+  onSend,
+  onFocusInput,
+  isLoading,
+  isOpen = false,
+  disabled = false,
+}: ChatInputProps) {
   const [input, setInput] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -28,50 +37,72 @@ export function ChatInput({ onSend, isLoading, disabled = false }: ChatInputProp
     setInput('');
   };
 
-  // Auto-resize textarea
+  // Auto-resize textarea (tall 76px default up to 140px)
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
-      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 150)}px`;
+      textareaRef.current.style.height = `${Math.min(
+        Math.max(textareaRef.current.scrollHeight, 76),
+        140
+      )}px`;
     }
   }, [input]);
-
-  // Focus when not loading
-  useEffect(() => {
-    if (!isLoading && !disabled) {
-      textareaRef.current?.focus();
-    }
-  }, [isLoading, disabled]);
 
   const canSend = input.trim().length > 0 && !isLoading && !disabled;
 
   return (
-    <div className="p-4 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 rounded-b-[6px]">
-      <div className="relative flex items-end gap-2 p-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[6px] focus-within:ring-2 focus-within:ring-primary-500/20 focus-within:border-primary-500 transition-all shadow-sm">
+    <div
+      onClick={() => {
+        onFocusInput?.();
+        textareaRef.current?.focus();
+      }}
+      className={`relative flex flex-col justify-between px-4 py-3 rounded-[22px] bg-white/75 dark:bg-[#140e14]/70 backdrop-blur-2xl backdrop-saturate-150 border transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_48px_-12px_rgba(0,0,0,0.65)] cursor-text overflow-hidden ${
+        isOpen
+          ? 'border-primary-500/50 dark:border-primary-500/50'
+          : 'border-slate-900/10 dark:border-white/15 hover:border-primary-500/40'
+      }`}
+    >
+      {/* Subtle top ember rim glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-primary-500/45 to-transparent"
+      />
+
+      <div className="flex items-start gap-3">
+        <span className="shrink-0 mt-1 w-9 h-9 rounded-[10px] ember-gradient-bg flex items-center justify-center text-white shadow-md shadow-primary-500/30">
+          <AiEmblem className="w-5 h-5" />
+        </span>
+
         <textarea
           ref={textareaRef}
           value={input}
+          onFocus={() => onFocusInput?.()}
           onChange={handleInput}
           onKeyDown={handleKeyDown}
-          placeholder="Ask me about my projects..."
+          placeholder="Ask Naim Intelligence about projects, architecture, or experience..."
           disabled={disabled || isLoading}
-          rows={1}
-          className="flex-1 max-h-[150px] min-h-[44px] py-3 pl-3 pr-2 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none resize-none scrollbar-thin scrollbar-thumb-slate-300 disabled:opacity-50 leading-relaxed"
+          rows={2}
+          className="flex-1 min-h-[76px] max-h-[140px] py-1.5 bg-transparent text-sm text-slate-900 dark:text-[#f7efe9] placeholder:text-slate-500 dark:placeholder:text-[#f7efe9]/45 focus:outline-none resize-none scrollbar-thin disabled:opacity-50 leading-relaxed"
         />
+
         <button
-          onClick={handleSend}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleSend();
+          }}
           disabled={!canSend}
-          className={`shrink-0 flex items-center justify-center w-11 h-11 rounded-[6px] transition-all ${
+          className={`shrink-0 self-end flex items-center justify-center w-11 h-11 rounded-full transition-all ${
             canSend
-              ? 'bg-primary-600 hover:bg-primary-700 text-white shadow-md shadow-primary-500/25'
-              : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+              ? 'ember-gradient-bg text-white shadow-lg shadow-primary-500/35 hover:scale-105 cursor-pointer'
+              : 'bg-slate-200 dark:bg-white/[0.06] text-slate-400 dark:text-[#f7efe9]/30 cursor-not-allowed'
           }`}
           aria-label="Send message"
         >
           {isLoading ? (
-            <Loader2 className="w-5 h-5 animate-spin" />
+            <Loader2 className="w-4 h-4 animate-spin" />
           ) : (
-            <Send className="w-5 h-5 ml-0.5" />
+            <ArrowUpRight className="w-5 h-5" />
           )}
         </button>
       </div>
