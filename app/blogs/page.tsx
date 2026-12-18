@@ -135,10 +135,10 @@ export default function BlogsPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedTag(cat)}
-                className={`h-[40px] px-4 rounded-[6px] text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center justify-center ${
+                className={`h-[40px] px-4 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center justify-center ${
                   selectedTag === cat
-                    ? 'bg-primary-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
+                    ? 'ember-gradient-bg text-white shadow-sm'
+                    : 'bg-white dark:bg-white/[0.04] text-slate-600 dark:text-[#f7efe9]/75 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/12'
                 }`}
               >
                 {cat}
@@ -153,14 +153,14 @@ export default function BlogsPage() {
               placeholder={t('blogsPage.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-[40px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[6px] pl-10 pr-4 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-primary-600 transition-colors shadow-2xs"
+              className="w-full h-[40px] bg-white dark:bg-[#110d12] border border-slate-200 dark:border-white/12 rounded-[6px] pl-10 pr-4 text-xs text-slate-900 dark:text-[#f7efe9] placeholder:text-slate-400 dark:placeholder:text-[#f7efe9]/40 focus:outline-none focus:border-primary-500 transition-colors shadow-2xs"
             />
           </div>
         </div>
       </section>
 
       {/* Articles Grid */}
-      <section className="py-16 flex-1">
+      <section className="py-16 flex-1 bg-[#faf8f6] dark:bg-[#07060a] border-b border-slate-200/80 dark:border-white/10">
         <div className="container mx-auto px-6">
           {filteredBlogs.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -181,11 +181,11 @@ export default function BlogsPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: idx * 0.08 }}
-                    className="bg-white dark:bg-slate-900 rounded-[6px] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 p-7 flex flex-col justify-between group"
+                    className="bg-white dark:bg-[#110d12] rounded-[12px] border border-slate-200 dark:border-white/12 hover:border-primary-500/40 shadow-sm hover:shadow-xl transition-all duration-300 p-7 flex flex-col justify-between group"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-4">
-                        <span className="px-3 py-1 bg-secondary-50 dark:bg-slate-800 text-secondary-600 dark:text-secondary-400 border border-secondary-100 dark:border-slate-700 text-[10px] font-semibold uppercase tracking-wider rounded-[6px]">
+                        <span className="px-3 py-1 bg-primary-50 dark:bg-white/[0.06] text-primary-600 dark:text-primary-400 border border-primary-100 dark:border-white/12 text-[10px] font-semibold uppercase tracking-wider rounded-full">
                           {categoryName}
                         </span>
                         <span className="flex items-center gap-1 text-[11px] text-slate-400 font-medium">
@@ -202,7 +202,7 @@ export default function BlogsPage() {
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                         <Calendar className="w-3.5 h-3.5" /> {formattedDate}
                       </span>
@@ -218,10 +218,10 @@ export default function BlogsPage() {
               })}
             </div>
           ) : (
-            <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-[6px] border border-slate-200 dark:border-slate-800">
-              <FileText className="w-12 h-12 text-slate-300 dark:text-slate-700 mx-auto mb-3" />
-              <h3 className="text-lg font-semibold tracking-[-0.015em] text-slate-800 dark:text-slate-200 mb-1">{t('blogsPage.noArticlesTitle')}</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{t('blogsPage.noArticlesSub')}</p>
+            <div className="text-center py-20 bg-white dark:bg-[#110d12] rounded-[12px] border border-slate-200 dark:border-white/12">
+              <FileText className="w-12 h-12 text-slate-300 dark:text-[#f7efe9]/25 mx-auto mb-3" />
+              <h3 className="text-lg font-semibold tracking-[-0.015em] text-slate-800 dark:text-[#f7efe9] mb-1">{t('blogsPage.noArticlesTitle')}</h3>
+              <p className="text-xs text-slate-500 dark:text-[#f7efe9]/55">{t('blogsPage.noArticlesSub')}</p>
             </div>
           )}
         </div>
