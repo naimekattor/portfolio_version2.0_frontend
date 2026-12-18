@@ -28,6 +28,7 @@ const SHIPPED_PLATFORMS = [
   { name: "Digaxy Logistics", tag: "WebSockets + LLM", href: "https://digaxy.netlify.app/" },
 ];
 
+
 export function Hero() {
   const [hero, setHero] = useState(DEFAULT_HERO);
   const { t, language } = useLanguage();
